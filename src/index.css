@@ -1,0 +1,22 @@
+:root {
+  --bg: #fff;
+  --accent: #F8EA8D;
+  --cta: #10C2B6;
+  --black: #333;
+
+  --border-radius: .5rem;
+  --shadow: 0 4px 4px rgba(0, 0, 0, 0.2);
+
+  --spacing-100: .5rem;
+  --spacing-200: 1rem;
+  --spacing-300: 1.5rem;
+
+  --title-font: Arial;
+  --bread-font: Garamond;
+
+
+}
+
+.hej {
+  box-shadow: var(--shadow);
+}
