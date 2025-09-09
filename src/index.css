@@ -19,4 +19,5 @@
 
 .hej {
   box-shadow: var(--shadow);
+  font-family: var(--title-font);
 }
