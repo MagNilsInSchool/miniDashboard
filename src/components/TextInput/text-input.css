@@ -8,3 +8,24 @@
     margin: 0 auto;
     border: none;
 }
+
+.textInput:focus {
+    outline: 1px solid var(--cta);
+}
+
+.textInput--required {
+
+    animation: errorBlink .5s ease-in-out infinite forwards;
+}
+
+@keyframes errorBlink {
+    from {
+        outline: 0px solid transparent;
+        scale: 1;
+    }
+
+    to {
+        scale: 1.02;
+        outline: 4px solid red;
+    }
+}

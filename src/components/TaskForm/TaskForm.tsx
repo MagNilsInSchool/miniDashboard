@@ -1,27 +1,26 @@
-import { useEffect } from 'react';
-import type { Task, TaskToSubmit } from '../../interfaces';
+import type { TaskToSubmit } from '../../interfaces';
 import useTaskStore from '../../stores/taskStore';
 import TextInput from '../TextInput/TextInput';
 import './taskform.css';
-
 interface Props {
-    handleFormSubmit: (e: React.FormEvent) => void;
+    isShowingRequiredError: boolean;
 }
-const TaskForm: React.FC<Props> = ({ handleFormSubmit }) => {
-    const { task, setTask } = useTaskStore();
+const TaskForm: React.FC<Props> = ({ isShowingRequiredError }) => {
+    const { setTask } = useTaskStore();
     // AI helped with typing the react events for the inputfields.
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
         setTask((prev: TaskToSubmit) => ({ ...prev, [name]: value }));
-        console.log(task);
     };
-
-    useEffect(() => {
-        console.log(task);
-    }, [task]);
     return (
         <form className='taskform'>
-            <TextInput name={'name'} description='NAME*' onChange={handleChange} />
+            <TextInput
+                required={true}
+                name={'name'}
+                description='NAME*'
+                onChange={handleChange}
+                isShowingRequiredError={isShowingRequiredError}
+            />
             <TextInput name={'category'} description='CATEGORY' onChange={handleChange} />
             <select
                 name='priority'

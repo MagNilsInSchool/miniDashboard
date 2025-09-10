@@ -4,19 +4,13 @@ import Header from '../components/Header/Header';
 import StatusFilterFolder from '../components/StatusFilterFolder/StatusFilterFolder';
 
 import TextInput from '../components/TextInput/TextInput';
+// import useTaskStore from '../stores/taskStore';
 // import TaskItem from '../components/TaskItem/TaskItem';
 // import type { Task } from '../interfaces';
 
 const LandingPage: React.FC = () => {
     const navigate = useNavigate();
-    // const dummyTask: Task = {
-    //     date: new Date(),
-    //     name: 'Buy beans',
-    //     category: 'shopping',
-    //     description: 'Buy beans dummy.',
-    //     priority: 'high',
-    //     status: 'pending',
-    // };
+    // const { tasks } = useTaskStore();
 
     return (
         <>
@@ -32,7 +26,10 @@ const LandingPage: React.FC = () => {
                         description='SEARCH KEYWORD'
                         onChange={() => console.log('IM SEARCHING')}
                     />
-                    {/* <TaskItem task={dummyTask} /> */}
+
+                    {/* {tasks.map((task, i) => {
+                        return <TaskItem task={task} key={i} />;
+                    })} */}
                     <StatusFilterFolder
                         img='public/assets/images/poop.svg'
                         title='Pending'

@@ -1,9 +1,5 @@
-export interface Task {
+export interface Task extends TaskToSubmit {
     date: Date;
-    name: string;
-    category?: string;
-    description?: string;
-    priority: 'low' | 'medium' | 'high';
     status: 'pending' | 'completed';
 }
 
