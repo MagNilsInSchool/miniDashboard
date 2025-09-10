@@ -3,7 +3,7 @@
   --accent: #F8EA8D;
   --cta: #10C2B6;
   --black: #333;
-
+  --faded: rgba(51, 51, 51, 0.6);
   --border-radius: .5rem;
   --shadow: 0 4px 4px rgba(0, 0, 0, 0.2);
 
@@ -13,6 +13,10 @@
 
   --title-font: Arial;
   --bread-font: Garamond;
+
+  --small-font: .75rem;
+  --medium-font: 1rem;
+  --large-font: 1.5rem;
 
   --max-width: 500px;
 }
@@ -27,6 +31,7 @@
 
 body {
   background-color: var(--bg);
+
   color: var(--black);
   font-family: var(--bread-font);
 }
