@@ -5,7 +5,7 @@ const LandingPage: React.FC = () => {
         <>
             <header className='header'>Landing page</header>
             <main className='main'>
-                <TextInput />
+                <TextInput description="SEARCH KEYWORD"/>
             </main>
             <footer className='footer'></footer>
         </>
