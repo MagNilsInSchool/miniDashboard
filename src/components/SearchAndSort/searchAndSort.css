@@ -1,0 +1,32 @@
+.sort-container {
+    box-shadow: var(--shadow);
+    background-color: var(--bg);
+    color: var(--black);
+    border-radius: 2px;
+    padding: 0.25rem 1rem;
+    margin: 0 auto;
+    border: none;
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: row;
+}
+
+.button-date,
+.button-priority {
+    background-color: var(--bg);
+    color: var(--black);
+    border: none;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5em;
+    cursor: pointer;
+}
+
+.button-priority {
+    padding-left: 1em;
+}
+
+.image-rotated {
+    rotate: 180deg;
+}
