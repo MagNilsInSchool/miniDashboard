@@ -56,3 +56,7 @@ h5 {
   padding: 1rem;
   max-width: var(--max-width);
 }
+
+.footer {
+  padding: 1rem;
+}
