@@ -1,7 +1,9 @@
+import Header from '../components/Header/Header';
+
 const TaskPage: React.FC = () => {
     return (
         <>
-            <header className='header'>Add task</header>
+            <Header title='Add new task' subtitle='Fill in information about your task.' />
             <main className='main'></main>
             <footer className='footer'></footer>
         </>

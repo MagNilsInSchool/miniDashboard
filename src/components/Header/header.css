@@ -1,0 +1,13 @@
+.header {
+    background-color: var(--accent);
+    padding: var(--spacing-300);
+    padding-bottom: 2.5rem;
+    display: grid;
+    gap: 2rem;
+}
+
+.header__logo {
+    margin-left: -.5rem;
+    width: 7rem;
+    height: auto;
+}
