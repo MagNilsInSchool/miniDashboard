@@ -1,0 +1,12 @@
+.textInput {
+    box-shadow: var(--shadow);
+    background-color: var(--bg);
+    color: var(--black);
+    border-radius: var(--border-radius);
+    font-family: var(--bread-font);
+    padding: 0.75em 1em;
+    width: 100vw;
+    margin: 0 auto;
+    max-width: var(--max-width);
+    border: none;
+}

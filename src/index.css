@@ -49,3 +49,7 @@ h5 {
 .header {
   background-color: var(--accent);
 }
+
+.main {
+  padding: 1rem;
+}

@@ -1,8 +1,12 @@
+import TextInput from "../components/Task/TextInput/TextInput";
+
 const LandingPage: React.FC = () => {
     return (
         <>
             <header className='header'>Landing page</header>
-            <main className='main'></main>
+            <main className='main'>
+                <TextInput />
+            </main>
             <footer className='footer'></footer>
         </>
     );
