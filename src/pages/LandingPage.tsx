@@ -1,8 +1,8 @@
 import { useNavigate } from 'react-router-dom';
 import Button from '../components/Button/Button';
 import Header from '../components/Header/Header';
+// import SearchAndSort from '../components/SearchAndSort/SearchAndSort';
 import StatusFilterFolder from '../components/StatusFilterFolder/StatusFilterFolder';
-
 import TextInput from '../components/TextInput/TextInput';
 // import useTaskStore from '../stores/taskStore';
 // import TaskItem from '../components/TaskItem/TaskItem';
@@ -26,7 +26,7 @@ const LandingPage: React.FC = () => {
                         description='SEARCH KEYWORD'
                         onChange={() => console.log('IM SEARCHING')}
                     />
-
+                    {/* <SearchAndSort /> */}
                     {/* {tasks.map((task, i) => {
                         return <TaskItem task={task} key={i} />;
                     })} */}
