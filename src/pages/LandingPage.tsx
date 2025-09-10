@@ -1,4 +1,5 @@
 import Header from '../components/Header/Header';
+import StatusFilterFolder from "../components/StatusFilterFolder/StatusFilterFolder";
 import TextInput from '../components/TextInput/TextInput';
 
 const LandingPage: React.FC = () => {
@@ -10,7 +11,10 @@ const LandingPage: React.FC = () => {
                 quote='Did you know that beans are great?'
             />
             <main className='main'>
-                <TextInput description='SEARCH KEYWORD' />
+                <TextInput description="SEARCH KEYWORD"/>
+                <StatusFilterFolder img="public/assets/images/poop.svg" title="Pending" description="5 tasks to complete"/>
+                <StatusFilterFolder img="public/assets/images/poop.svg" title="All" description="55 tasks total"/>
+                <StatusFilterFolder img="public/assets/images/poop.svg" title="Completed" description="5 tasks completed"/>
             </main>
             <footer className='footer'></footer>
         </>
