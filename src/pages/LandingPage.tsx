@@ -1,6 +1,6 @@
-import TextInput from "../components/Task/TextInput/TextInput";
 import Header from '../components/Header/Header';
 import StatusFilterFolder from "../components/StatusFilterFolder/StatusFilterFolder";
+import TextInput from '../components/TextInput/TextInput';
 
 const LandingPage: React.FC = () => {
     return (
