@@ -26,6 +26,7 @@
 
 body {
   background-color: var(--bg);
+  color: var(--black);
   font-family: var(--bread-font);
 }
 

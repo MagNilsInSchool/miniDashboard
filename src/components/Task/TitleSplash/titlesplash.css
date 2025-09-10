@@ -1,0 +1,18 @@
+.titlesplash {
+    display: flex;
+    flex-direction: column;
+}
+
+.titlesplash__title {
+    font-weight: 600;
+}
+
+.titlesplash__subtitle {
+    font-weight: 400;
+    font-size: 1rem;
+}
+
+.titlesplash__quote {
+    font-style: italic;
+    font-weight: 200;
+}
