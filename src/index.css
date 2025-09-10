@@ -11,8 +11,8 @@
   --spacing-200: 1rem;
   --spacing-300: 1.5rem;
 
-  --title-font: Arial;
-  --bread-font: Garamond;
+  --title-font: Arial, "san-serif";
+  --bread-font: Arial, "san-serif";
 
   --small-font: .75rem;
   --medium-font: 1rem;
@@ -31,7 +31,6 @@
 
 body {
   background-color: var(--bg);
-
   color: var(--black);
   font-family: var(--bread-font);
 }
@@ -46,22 +45,36 @@ h5 {
 
 .root {
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr;
   min-height: 100svh;
-  max-width: var(--max-width);
-  margin: 0 auto;
+  position: relative;
 }
-
 
 .header {
   background-color: var(--accent);
 }
 
-.main {
-  padding: 1rem;
+.content-wrapper {
   max-width: var(--max-width);
+  width: 100%;
+  margin: 0 auto;
+  padding: 1rem;
 }
 
 .footer {
   padding: 1rem;
+  padding-top: 5rem;
+}
+
+.footer__button-wrapper {
+  display: flex;
+  justify-content: space-between;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.footer__button-wrapper--flex-end {
+  justify-content: flex-end;
 }
