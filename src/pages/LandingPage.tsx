@@ -1,3 +1,4 @@
+import Button from '../components/Button/Button';
 import Header from '../components/Header/Header';
 import StatusFilterFolder from '../components/StatusFilterFolder/StatusFilterFolder';
 
@@ -36,7 +37,9 @@ const LandingPage: React.FC = () => {
                     description='5 tasks completed'
                 />
             </main>
-            <footer className='footer'></footer>
+            <footer className='footer'>
+                <Button isDefault={true} text="ADD" onClick={() => { console.log("Button is clicked") }}/>
+            </footer>
         </>
     );
 };
