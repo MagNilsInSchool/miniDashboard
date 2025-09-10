@@ -1,5 +1,5 @@
-import TextInput from "../components/Task/TextInput/TextInput";
 import Header from '../components/Header/Header';
+import TextInput from '../components/TextInput/TextInput';
 
 const LandingPage: React.FC = () => {
     return (
@@ -10,7 +10,7 @@ const LandingPage: React.FC = () => {
                 quote='Did you know that beans are great?'
             />
             <main className='main'>
-                <TextInput description="SEARCH KEYWORD"/>
+                <TextInput description='SEARCH KEYWORD' />
             </main>
             <footer className='footer'></footer>
         </>

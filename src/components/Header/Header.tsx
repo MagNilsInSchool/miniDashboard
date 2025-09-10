@@ -1,4 +1,5 @@
-import TitleSplash from '../Task/TitleSplash/TitleSplash';
+import TemperatureIndicator from '../TemperatureIndicator/TemperatureIndicator';
+import TitleSplash from '../TitleSplash/TitleSplash';
 import './header.css';
 
 interface Props {
@@ -16,6 +17,7 @@ const Header: React.FC<Props> = ({ title, subtitle, quote }) => {
                 alt='A checklist with arms and a face is smiling giving you the thumbs up.'
             />
             <TitleSplash title={title} subtitle={subtitle} quote={quote} />
+            <TemperatureIndicator temperature={25} />
         </header>
     );
 };
