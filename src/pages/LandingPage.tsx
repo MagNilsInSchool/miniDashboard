@@ -1,3 +1,4 @@
+import TextInput from "../components/Task/TextInput/TextInput";
 import Header from '../components/Header/Header';
 
 const LandingPage: React.FC = () => {
@@ -8,7 +9,9 @@ const LandingPage: React.FC = () => {
                 subtitle='Today is 36c, thats hot!'
                 quote='Did you know that beans are great?'
             />
-            <main className='main'></main>
+            <main className='main'>
+                <TextInput description="SEARCH KEYWORD"/>
+            </main>
             <footer className='footer'></footer>
         </>
     );

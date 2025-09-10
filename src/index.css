@@ -45,3 +45,12 @@ h5 {
   max-width: var(--max-width);
   margin: 0 auto;
 }
+
+
+.header {
+  background-color: var(--accent);
+}
+
+.main {
+  padding: 1rem;
+}
