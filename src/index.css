@@ -1,5 +1,5 @@
 :root {
-  --bg: #fff;
+  --bg: #FFFBED;
   --accent: #F8EA8D;
   --cta: #10C2B6;
   --black: #333;
@@ -14,10 +14,38 @@
   --title-font: Arial;
   --bread-font: Garamond;
 
-
+  --max-width: 500px;
 }
 
-.hej {
-  box-shadow: var(--shadow);
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+}
+
+body {
+  background-color: var(--bg);
+  font-family: var(--bread-font);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
   font-family: var(--title-font);
+}
+
+.root {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100svh;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+
+.header {
+  background-color: var(--accent);
 }
