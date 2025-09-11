@@ -27,8 +27,8 @@ const LandingPage: React.FC = () => {
                         onChange={() => console.log('IM SEARCHING')}
                     />
                     {/* <SearchAndSort /> */}
-                    {/* {tasks.map((task, i) => {
-                        return <TaskItem task={task} key={i} />;
+                    {/* {tasks.map((task) => {
+                        return <TaskItem task={task} key={task.id} />;
                     })} */}
                     <StatusFilterFolder
                         img='public/assets/images/poop.svg'

@@ -4,10 +4,11 @@ import Header from '../components/Header/Header';
 import TaskForm from '../components/TaskForm/TaskForm';
 import useTaskStore from '../stores/taskStore';
 import { useState } from 'react';
+import { createIdFromTaskArray } from '../utils';
 
 const TaskPage: React.FC = () => {
     const navigate = useNavigate();
-    const { task, setTask, setTasks } = useTaskStore();
+    const { task, setTask, tasks, setTasks } = useTaskStore();
     const [isShowingRequiredError, setIsShowingRequiredError] = useState(false);
     // Should move button inside form when refactoring.
     const handleFormSubmit = () => {
@@ -18,10 +19,14 @@ const TaskPage: React.FC = () => {
             }, 2000);
             return;
         }
-        setTasks((prev) => [...prev, { ...task, date: new Date(), status: 'pending' }]);
+        setTasks((prev) => [
+            ...prev,
+            { ...task, createdAt: new Date(), status: 'pending', id: createIdFromTaskArray(tasks) },
+        ]);
         setTask({ name: '', priority: 'medium' });
         navigate('/');
     };
+
     return (
         <>
             <Header title='Add new task' subtitle='Fill in information about your task.' />

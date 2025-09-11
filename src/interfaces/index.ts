@@ -1,5 +1,6 @@
 export interface Task extends TaskToSubmit {
-    date: Date;
+    id: number;
+    createdAt: Date;
     status: 'pending' | 'completed';
 }
 
