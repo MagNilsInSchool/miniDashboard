@@ -11,6 +11,7 @@ const TaskPage: React.FC = () => {
     const { task, setTask, tasks, setTasks } = useTaskStore();
     const [isShowingRequiredError, setIsShowingRequiredError] = useState(false);
     // Should move button inside form when refactoring.
+
     const handleFormSubmit = () => {
         if (task.name.length <= 1) {
             setIsShowingRequiredError(true);
