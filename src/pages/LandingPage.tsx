@@ -4,13 +4,25 @@ import Header from '../components/Header/Header';
 // import SearchAndSort from '../components/SearchAndSort/SearchAndSort';
 import StatusFilterFolder from '../components/StatusFilterFolder/StatusFilterFolder';
 import TextInput from '../components/TextInput/TextInput';
-// import useTaskStore from '../stores/taskStore';
-// import TaskItem from '../components/TaskItem/TaskItem';
-// import type { Task } from '../interfaces';
+import { useRef, useState } from 'react';
+import useTaskStore from '../stores/taskStore';
+import TaskItem from '../components/TaskItem/TaskItem';
+import type { Task } from '../interfaces';
 
 const LandingPage: React.FC = () => {
     const navigate = useNavigate();
-    // const { tasks } = useTaskStore();
+    const [tasksToDisplay, setTasksToDisplay] = useState<Task[]>([]);
+    const { tasks } = useTaskStore();
+    const searchInputRef = useRef('');
+    const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+        if (e.target.value.length !== 0) {
+            searchInputRef.current = e.target.value;
+            setTasksToDisplay(tasks.filter((item) => item.category && item.category.includes(e.target.value)));
+        } else {
+            setTasksToDisplay([]);
+            searchInputRef.current = '';
+        }
+    };
 
     return (
         <>
@@ -20,27 +32,32 @@ const LandingPage: React.FC = () => {
                 quote='Did you know that beans are great?'
             />
             <main className='main'>
-                <div className='content-wrapper'>
-                    <TextInput
-                        name='search'
-                        description='SEARCH KEYWORD'
-                        onChange={() => console.log('IM SEARCHING')}
-                    />
+                <div className='content-wrapper landing-page'>
+                    <TextInput name='search' description='SEARCH KEYWORD' onChange={handleSearch} />
                     {/* <SearchAndSort /> */}
-                    {/* {tasks.map((task) => {
-                        return <TaskItem task={task} key={task.id} />;
-                    })} */}
-                    <StatusFilterFolder
-                        img='public/assets/images/poop.svg'
-                        title='Pending'
-                        description='5 tasks to complete'
-                    />
-                    <StatusFilterFolder img='public/assets/images/poop.svg' title='All' description='55 tasks total' />
-                    <StatusFilterFolder
-                        img='public/assets/images/poop.svg'
-                        title='Completed'
-                        description='5 tasks completed'
-                    />
+                    {tasksToDisplay.length !== 0 ? (
+                        tasksToDisplay.map((task) => <TaskItem task={task} key={task.id} />)
+                    ) : searchInputRef.current.length !== 0 ? (
+                        <h2>{`No task matches: ${searchInputRef.current}`}</h2>
+                    ) : (
+                        <div>
+                            <StatusFilterFolder
+                                img='public/assets/images/poop.svg'
+                                title='Pending'
+                                description='5 tasks to complete'
+                            />
+                            <StatusFilterFolder
+                                img='public/assets/images/poop.svg'
+                                title='All'
+                                description='55 tasks total'
+                            />
+                            <StatusFilterFolder
+                                img='public/assets/images/poop.svg'
+                                title='Completed'
+                                description='5 tasks completed'
+                            />
+                        </div>
+                    )}
                 </div>
             </main>
             <footer className='footer '>

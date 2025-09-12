@@ -7,11 +7,14 @@ interface Props {
 }
 const TaskForm: React.FC<Props> = ({ isShowingRequiredError }) => {
     const { setTask } = useTaskStore();
+
     // AI helped with typing the react events for the inputfields.
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
+
         setTask((prev: TaskToSubmit) => ({ ...prev, [name]: value }));
     };
+
     return (
         <form className='taskform'>
             <TextInput

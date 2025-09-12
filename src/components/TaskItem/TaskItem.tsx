@@ -11,7 +11,7 @@ const TaskItem: React.FC<Props> = ({ task }) => {
         low: 'green',
     };
     const getFormattedDate = () => {
-        return task.date.toLocaleDateString();
+        return task.createdAt.toLocaleDateString();
     };
     return (
         <article className='task'>
