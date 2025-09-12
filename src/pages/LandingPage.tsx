@@ -28,7 +28,7 @@ const LandingPage: React.FC = () => {
         <>
             <Header
                 title='Hello buddy!'
-                subtitle='Today is 36c, thats hot!'
+                subtitle='Loading...'
                 quote='Did you know that beans are great?'
             />
             <main className='main'>
