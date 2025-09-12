@@ -1,5 +1,9 @@
 .header {
     background-color: var(--accent);
+
+}
+
+.header__content-wrapper {
     padding: var(--spacing-300);
     padding-bottom: 2rem;
     display: grid;
