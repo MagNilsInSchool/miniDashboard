@@ -6,6 +6,9 @@
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 1rem;
+    border: 1px solid rgba(128, 128, 128, 0.2);
+    border-right: 2px solid rgba(128, 128, 128, 0.2);
+    border-bottom: 2px solid rgba(128, 128, 128, 0.2);
 }
 
 .task__priority-indicator {
@@ -51,6 +54,7 @@
 
 .task__description {
     color: var(--faded);
+
     font-size: var(--small-font);
 }
 
@@ -64,6 +68,7 @@
 }
 
 .task__button {
+    cursor: pointer;
     aspect-ratio: 1;
     width: 1.5rem;
     border: none;

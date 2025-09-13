@@ -6,7 +6,7 @@ interface Props {
     isShowingRequiredError: boolean;
 }
 const TaskForm: React.FC<Props> = ({ isShowingRequiredError }) => {
-    const { setTask } = useTaskStore();
+    const { setTask, task, taskToEdit } = useTaskStore();
 
     // AI helped with typing the react events for the inputfields.
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
@@ -20,17 +20,23 @@ const TaskForm: React.FC<Props> = ({ isShowingRequiredError }) => {
             <TextInput
                 required={true}
                 name={'name'}
-                description='NAME*'
+                description={taskToEdit ? task.name : 'NAME*'}
                 onChange={handleChange}
                 isShowingRequiredError={isShowingRequiredError}
+                value={task.name}
             />
-            <TextInput name={'category'} description='CATEGORY' onChange={handleChange} />
+            <TextInput
+                name={'category'}
+                description={task && task.category ? task.category : 'CATEGORY'}
+                onChange={handleChange}
+                value={task.category}
+            />
             <select
                 name='priority'
                 id='priority'
                 className='taskform__priority-selection '
                 onChange={handleChange}
-                defaultValue=''>
+                defaultValue={taskToEdit ? task.priority : ''}>
                 <option value='' disabled hidden>
                     PRIORITY
                 </option>
@@ -48,8 +54,9 @@ const TaskForm: React.FC<Props> = ({ isShowingRequiredError }) => {
                 name='description'
                 id='description'
                 className='taskform__description'
-                placeholder='DESCRIPTION'
-                onChange={handleChange}></textarea>
+                placeholder={'DESCRIPTION'}
+                onChange={handleChange}
+                value={task.description}></textarea>
         </form>
     );
 };

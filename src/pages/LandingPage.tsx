@@ -26,14 +26,15 @@ const LandingPage: React.FC = () => {
 
     return (
         <>
-            <Header
-                title='Hello buddy!'
-                subtitle='Loading...'
-                quote='Did you know that beans are great?'
-            />
+            <Header title='Hello buddy!' subtitle='Loading...' quote='Did you know that beans are great?' />
             <main className='main'>
                 <div className='content-wrapper landing-page'>
-                    <TextInput name='search' description='SEARCH KEYWORD' onChange={handleSearch} />
+                    <TextInput
+                        name='search'
+                        description='SEARCH KEYWORD'
+                        onChange={handleSearch}
+                        value={searchInputRef.current}
+                    />
                     {/* <SearchAndSort /> */}
                     {tasksToDisplay.length !== 0 ? (
                         tasksToDisplay.map((task) => <TaskItem task={task} key={task.id} />)
