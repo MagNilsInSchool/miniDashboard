@@ -2,13 +2,13 @@ import { useNavigate } from 'react-router-dom';
 import Button from '../components/Button/Button';
 import Header from '../components/Header/Header';
 import TaskForm from '../components/TaskForm/TaskForm';
-import useTaskStore from '../stores/taskStore';
+import useTaskStore, { BASE_TASK_INFO } from '../stores/taskStore';
 import { useState } from 'react';
 import { createIdFromTaskArray } from '../utils';
 
 const TaskPage: React.FC = () => {
     const navigate = useNavigate();
-    const { task, setTask, tasks, setTasks } = useTaskStore();
+    const { task, setTask, tasks, setTasks, taskToEdit, setTaskToEdit } = useTaskStore();
     const [isShowingRequiredError, setIsShowingRequiredError] = useState(false);
     // Should move button inside form when refactoring.
 
@@ -24,8 +24,24 @@ const TaskPage: React.FC = () => {
             ...prev,
             { ...task, createdAt: new Date(), status: 'pending', id: createIdFromTaskArray(tasks) },
         ]);
-        setTask({ name: '', priority: 'medium' });
+        setTask(BASE_TASK_INFO);
         navigate('/');
+    };
+
+    const handleEditTask = () => {
+        if (taskToEdit) {
+            if (task.name.length <= 1) {
+                setIsShowingRequiredError(true);
+                setTimeout(() => {
+                    setIsShowingRequiredError(false);
+                }, 2000);
+                return;
+            }
+            setTasks((prev) => prev.map((t) => (t.id === taskToEdit.id ? { ...t, ...task } : t)));
+            setTask(BASE_TASK_INFO);
+            setTaskToEdit(null);
+            navigate('/');
+        }
     };
 
     return (
@@ -41,9 +57,13 @@ const TaskPage: React.FC = () => {
                         text='BACK'
                         onClick={() => {
                             navigate('/');
+                            if (taskToEdit) {
+                                setTaskToEdit(null);
+                                setTask(BASE_TASK_INFO);
+                            }
                         }}
                     />
-                    <Button isDefault={true} text='ADD' onClick={handleFormSubmit} />
+                    <Button isDefault={true} text='ADD' onClick={taskToEdit ? handleEditTask : handleFormSubmit} />
                 </div>
             </footer>
         </>

@@ -23,14 +23,11 @@
     resize: none;
 }
 
-
 .taskform__priority-selection {
     color: var(--faded);
     appearance: base-select;
     font-size: .9rem;
 }
-
-
 
 .taskform__priority-selection:open {
     border: 1px solid var(--cta);
@@ -38,7 +35,6 @@
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
 }
-
 
 .taskform__priority-selection::picker(select) {
     appearance: base-select;
@@ -60,7 +56,6 @@
     border: 1px solid var(--cta);
     border-top: 0;
 }
-
 
 .taskform__priority-option {
     font-family: var(--title-font);

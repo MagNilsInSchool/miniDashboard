@@ -26,19 +26,21 @@ const LandingPage: React.FC = () => {
 
     return (
         <>
-            <Header
-                title='Hello buddy!'
-                subtitle='Loading...'
-                quote='Loading...'
-            />
+            <Header title='Hello buddy!' subtitle='Loading...' quote='Loading...' />
+
             <main className='main'>
                 <div className='content-wrapper landing-page'>
-                    <TextInput name='search' description='SEARCH KEYWORD' onChange={handleSearch} />
+                    <TextInput
+                        name='search'
+                        description='SEARCH KEYWORD'
+                        onChange={handleSearch}
+                        value={searchInputRef.current}
+                    />
                     {/* <SearchAndSort /> */}
                     {tasksToDisplay.length !== 0 ? (
                         tasksToDisplay.map((task) => <TaskItem task={task} key={task.id} />)
                     ) : searchInputRef.current.length !== 0 ? (
-                        <h2>{`No task matches: ${searchInputRef.current}`}</h2>
+                        <h2>{`No task matches: "${searchInputRef.current}"`}</h2>
                     ) : (
                         <div>
                             <StatusFilterFolder

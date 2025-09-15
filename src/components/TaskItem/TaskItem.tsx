@@ -1,10 +1,14 @@
 import './taskitem.css';
 import type { Task } from '../../interfaces';
+import useTaskStore from '../../stores/taskStore';
+import { useNavigate } from 'react-router-dom';
 
 interface Props {
     task: Task;
 }
 const TaskItem: React.FC<Props> = ({ task }) => {
+    const navigate = useNavigate();
+    const { setTask, setTaskToEdit } = useTaskStore();
     const priorityColor = {
         high: 'red',
         medium: 'orange',
@@ -13,6 +17,7 @@ const TaskItem: React.FC<Props> = ({ task }) => {
     const getFormattedDate = () => {
         return task.createdAt.toLocaleDateString();
     };
+
     return (
         <article className='task'>
             <figure
@@ -26,10 +31,19 @@ const TaskItem: React.FC<Props> = ({ task }) => {
                 {task.description && <p className='task__description'>{task.description}</p>}
             </div>
             <div className='task__button-wrapper'>
-                <button className='task__button task__button--edit' onClick={() => console.log('EDIT BEANS?')}></button>
                 <button
-                    className='task__button task__button--delete'
-                    onClick={() => console.log('DELETE BEANS?!')}></button>
+                    className='task__button task__button--edit'
+                    onClick={() => {
+                        setTaskToEdit(task);
+                        setTask({
+                            name: task.name,
+                            category: task.category,
+                            description: task.description,
+                            priority: task.priority,
+                        });
+                        navigate('/addtask');
+                    }}></button>
+                <button className='task__button task__button--delete' onClick={() => console.log('delete')}></button>
             </div>
         </article>
     );

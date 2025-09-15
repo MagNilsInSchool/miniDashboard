@@ -6,9 +6,17 @@ interface Props {
     name: string;
     required?: boolean;
     isShowingRequiredError?: boolean;
+    value?: string;
 }
 
-const TextInput: React.FC<Props> = ({ description, onChange, name, required = false, isShowingRequiredError }) => {
+const TextInput: React.FC<Props> = ({
+    description,
+    onChange,
+    name,
+    required = false,
+    isShowingRequiredError,
+    value,
+}) => {
     return (
         <input
             name={name}
@@ -17,6 +25,7 @@ const TextInput: React.FC<Props> = ({ description, onChange, name, required = fa
             placeholder={description}
             onChange={onChange}
             required={required}
+            value={value ?? ''}
         />
     );
 };
