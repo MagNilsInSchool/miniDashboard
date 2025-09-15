@@ -26,7 +26,8 @@ const LandingPage: React.FC = () => {
 
     return (
         <>
-            <Header title='Hello buddy!' subtitle='Loading...' quote='Did you know that beans are great?' />
+            <Header title='Hello buddy!' subtitle='Loading...' quote='Loading...' />
+
             <main className='main'>
                 <div className='content-wrapper landing-page'>
                     <TextInput

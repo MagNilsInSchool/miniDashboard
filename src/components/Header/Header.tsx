@@ -4,6 +4,7 @@ import TitleSplash from '../TitleSplash/TitleSplash';
 import './header.css';
 import { useEffect, useState } from 'react';
 import { fetchWeatherInKarlstad } from '../../api/index';
+import { fetchRandomQuote } from '../../api/quoteApi';
 
 interface Props {
     title: string;
@@ -15,6 +16,7 @@ const Header: React.FC<Props> = ({ title, subtitle, quote }) => {
     const location = useLocation();
 
     const [weather, setWeather] = useState<number>(0);
+    const [randomQuote, setRandomQuote] = useState<string>("");
 
     interface ImageProps {
         src: string;
@@ -49,6 +51,12 @@ const Header: React.FC<Props> = ({ title, subtitle, quote }) => {
             setWeather(temp);
         };
         getWeather();
+        
+        if(randomQuote === ""){
+            fetchRandomQuote().then((quote: string) => {
+            setRandomQuote(quote);
+        });
+        }
     }, []);
 
     return (
@@ -59,7 +67,10 @@ const Header: React.FC<Props> = ({ title, subtitle, quote }) => {
                     src='/assets/images/logo.png'
                     alt='A checklist with arms and a face is smiling giving you the thumbs up.'
                 />
-                <TitleSplash title={title} subtitle={weather ? `Today is ${weather.toString()}°C in Karlstad, thats ${handleTemperatureDisplay().msg}!`: subtitle} quote={quote} />
+                <TitleSplash 
+                    title={title} 
+                    subtitle={weather ? `Today is ${weather.toString()}°C in Karlstad, thats ${handleTemperatureDisplay().msg}!`: subtitle} 
+                    quote={randomQuote ? randomQuote : quote} />
 
                 {location.pathname !== '/addtask' && <TemperatureIndicator src={handleTemperatureDisplay().src} alt={handleTemperatureDisplay().alt}/>}
             </div>
