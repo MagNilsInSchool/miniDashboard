@@ -5,10 +5,11 @@ import { useNavigate } from 'react-router-dom';
 
 interface Props {
     task: Task;
+    setTasksToDisplay: (tasks: Task[] | ((prev: Task[]) => Task[])) => void;
 }
-const TaskItem: React.FC<Props> = ({ task }) => {
+const TaskItem: React.FC<Props> = ({ task, setTasksToDisplay }) => {
     const navigate = useNavigate();
-    const { setTask, setTaskToEdit } = useTaskStore();
+    const { setTask, setTaskToEdit, setTasks } = useTaskStore();
     const priorityColor = {
         high: 'red',
         medium: 'orange',
@@ -43,7 +44,13 @@ const TaskItem: React.FC<Props> = ({ task }) => {
                         });
                         navigate('/addtask');
                     }}></button>
-                <button className='task__button task__button--delete' onClick={() => console.log('delete')}></button>
+                <button
+                    className='task__button task__button--delete'
+                    onClick={() => {
+                        setTasks((prevTasks) => prevTasks.filter((t) => t.id !== task.id));
+                        setTasksToDisplay((prevTasks) => prevTasks.filter((t) => t.id !== task.id));
+                        console.log(`Task id ${task.id} is deleted!`);
+                    }}></button>
             </div>
         </article>
     );

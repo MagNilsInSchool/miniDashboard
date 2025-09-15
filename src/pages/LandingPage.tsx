@@ -1,7 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import Button from '../components/Button/Button';
 import Header from '../components/Header/Header';
-// import SearchAndSort from '../components/SearchAndSort/SearchAndSort';
 import StatusFilterFolder from '../components/StatusFilterFolder/StatusFilterFolder';
 import { useRef, useState } from 'react';
 import useTaskStore from '../stores/taskStore';
@@ -37,7 +36,9 @@ const LandingPage: React.FC = () => {
                         setTasksToDisplay={setTasksToDisplay}
                     />
                     {tasksToDisplay.length !== 0 ? (
-                        tasksToDisplay.map((task) => <TaskItem task={task} key={task.id} />)
+                        tasksToDisplay.map((task) => (
+                            <TaskItem task={task} key={task.id} setTasksToDisplay={setTasksToDisplay} />
+                        ))
                     ) : searchInputRef.current.length !== 0 ? (
                         <h2>{`No task matches: "${searchInputRef.current}"`}</h2>
                     ) : (
