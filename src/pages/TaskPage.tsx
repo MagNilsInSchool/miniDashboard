@@ -59,6 +59,7 @@ const TaskPage: React.FC = () => {
                             navigate('/');
                             if (taskToEdit) {
                                 setTaskToEdit(null);
+                                setTask(BASE_TASK_INFO);
                             }
                         }}
                     />
