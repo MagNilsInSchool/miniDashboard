@@ -39,7 +39,7 @@ const LandingPage: React.FC = () => {
                     {tasksToDisplay.length !== 0 ? (
                         tasksToDisplay.map((task) => <TaskItem task={task} key={task.id} />)
                     ) : searchInputRef.current.length !== 0 ? (
-                        <h2>{`No task matches: ${searchInputRef.current}`}</h2>
+                        <h2>{`No task matches: "${searchInputRef.current}"`}</h2>
                     ) : (
                         <div>
                             <StatusFilterFolder
