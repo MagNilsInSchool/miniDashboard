@@ -13,6 +13,10 @@ const LandingPage: React.FC = () => {
     const [tasksToDisplay, setTasksToDisplay] = useState<Task[]>([]);
     const { tasks } = useTaskStore();
     const searchInputRef = useRef('');
+
+    const numberOfPendingTasks = tasks.filter((task) => task.status === 'pending').length;
+    const numberOfCompletedTasks = tasks.filter((task) => task.status === 'completed').length;
+
     const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.target.value.length !== 0) {
             searchInputRef.current = e.target.value;
@@ -26,7 +30,6 @@ const LandingPage: React.FC = () => {
     return (
         <>
             <Header title='Hello buddy!' subtitle='Loading...' quote='Loading...' />
-
             <main className='main'>
                 <div className='content-wrapper landing-page'>
                     <SearchAndSort
@@ -46,24 +49,40 @@ const LandingPage: React.FC = () => {
                             <StatusFilterFolder
                                 img='public/assets/images/poop.svg'
                                 title='Pending'
-                                description='5 tasks to complete'
+                                description={`${numberOfPendingTasks} tasks to complete`}
+                                status='pending'
+                                setTasksToDisplay={setTasksToDisplay}
                             />
                             <StatusFilterFolder
                                 img='public/assets/images/poop.svg'
                                 title='All'
-                                description='55 tasks total'
+                                description={`${tasks.length} tasks total`}
+                                setTasksToDisplay={setTasksToDisplay}
                             />
                             <StatusFilterFolder
                                 img='public/assets/images/poop.svg'
                                 title='Completed'
-                                description='5 tasks completed'
+                                description={`${numberOfCompletedTasks} tasks completed`}
+                                status='completed'
+                                setTasksToDisplay={setTasksToDisplay}
                             />
                         </div>
                     )}
                 </div>
             </main>
             <footer className='footer '>
-                <div className='footer__button-wrapper footer__button-wrapper--flex-end content-wrapper'>
+                <div className='footer__button-wrapper  content-wrapper'>
+                    {tasksToDisplay.length > 0 && (
+                        <Button
+                            isDefault={false}
+                            text='CLEAR'
+                            onClick={() => {
+                                searchInputRef.current = '';
+                                setTasksToDisplay([]);
+                            }}
+                        />
+                    )}
+
                     <Button
                         isDefault={true}
                         text='ADD'

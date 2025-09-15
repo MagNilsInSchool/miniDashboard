@@ -73,14 +73,15 @@ h5 {
 }
 
 .footer__button-wrapper {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-rows: auto;
+  grid-template-columns: repeat(2, 1fr);
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
 }
 
-.footer__button-wrapper--flex-end {
-  justify-content: flex-end;
+.footer__button-wrapper .button-default {
+  grid-column: 2/3;
 }
