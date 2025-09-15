@@ -3,11 +3,11 @@ import Button from '../components/Button/Button';
 import Header from '../components/Header/Header';
 // import SearchAndSort from '../components/SearchAndSort/SearchAndSort';
 import StatusFilterFolder from '../components/StatusFilterFolder/StatusFilterFolder';
-import TextInput from '../components/TextInput/TextInput';
 import { useRef, useState } from 'react';
 import useTaskStore from '../stores/taskStore';
 import TaskItem from '../components/TaskItem/TaskItem';
 import type { Task } from '../interfaces';
+import SearchAndSort from '../components/SearchAndSort/SearchAndSort';
 
 const LandingPage: React.FC = () => {
     const navigate = useNavigate();
@@ -30,13 +30,12 @@ const LandingPage: React.FC = () => {
 
             <main className='main'>
                 <div className='content-wrapper landing-page'>
-                    <TextInput
-                        name='search'
-                        description='SEARCH KEYWORD'
+                    <SearchAndSort
                         onChange={handleSearch}
                         value={searchInputRef.current}
+                        tasksToDisplay={tasksToDisplay}
+                        setTasksToDisplay={setTasksToDisplay}
                     />
-                    {/* <SearchAndSort /> */}
                     {tasksToDisplay.length !== 0 ? (
                         tasksToDisplay.map((task) => <TaskItem task={task} key={task.id} />)
                     ) : searchInputRef.current.length !== 0 ? (
