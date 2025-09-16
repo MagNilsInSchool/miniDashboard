@@ -1,11 +1,11 @@
 import type { Task } from "../interfaces";
 
 export const addTasksToStorage = (tasks: Task[]) => {
-    localStorage.setItem("tasks", JSON.stringify(tasks));
+    sessionStorage.setItem("tasks", JSON.stringify(tasks));
 };
 
 export const getTasksFromStorage = () => {
-    const tasksInStorage = localStorage.getItem("tasks");
+    const tasksInStorage = sessionStorage.getItem("tasks");
 
     if (tasksInStorage) {
         const parsedTasksInStorage = JSON.parse(tasksInStorage);
