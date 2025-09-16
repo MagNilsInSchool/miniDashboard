@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import RoutesComponent from "./routes";
 import useTaskStore from "./stores/taskStore";
-import { addTasksToStorage, getTasksFromStorage } from "./utils/localstorage";
+import { addTasksToStorage, getTasksFromStorage } from "./utils/sessionStorage";
 
 function App() {
     const { tasks, setTasks } = useTaskStore();
