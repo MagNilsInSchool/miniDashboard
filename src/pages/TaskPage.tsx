@@ -1,10 +1,10 @@
-import { useNavigate } from 'react-router-dom';
-import Button from '../components/Button/Button';
-import Header from '../components/Header/Header';
-import TaskForm from '../components/TaskForm/TaskForm';
-import useTaskStore, { BASE_TASK_INFO } from '../stores/taskStore';
-import { useState } from 'react';
-import { createIdFromTaskArray } from '../utils';
+import { useNavigate } from "react-router-dom";
+import Button from "../components/Button/Button";
+import Header from "../components/Header/Header";
+import TaskForm from "../components/TaskForm/TaskForm";
+import useTaskStore, { BASE_TASK_INFO } from "../stores/taskStore";
+import { useState } from "react";
+import { createIdFromTaskArray } from "../utils";
 
 const TaskPage: React.FC = () => {
     const navigate = useNavigate();
@@ -22,10 +22,10 @@ const TaskPage: React.FC = () => {
         }
         setTasks((prev) => [
             ...prev,
-            { ...task, createdAt: new Date(), status: 'pending', id: createIdFromTaskArray(tasks) },
+            { ...task, createdAt: new Date(), status: "pending", id: createIdFromTaskArray(tasks) },
         ]);
         setTask(BASE_TASK_INFO);
-        navigate('/');
+        navigate("/");
     };
 
     const handleEditTask = () => {
@@ -40,30 +40,30 @@ const TaskPage: React.FC = () => {
             setTasks((prev) => prev.map((t) => (t.id === taskToEdit.id ? { ...t, ...task } : t)));
             setTask(BASE_TASK_INFO);
             setTaskToEdit(null);
-            navigate('/');
+            navigate("/");
         }
     };
 
     return (
         <>
-            <Header title='Add new task' subtitle='Fill in information about your task.' />
-            <main className='main content-wrapper'>
+            <Header title="Add new task" subtitle="Fill in information about your task." />
+            <main className="main content-wrapper">
                 <TaskForm isShowingRequiredError={isShowingRequiredError} />
             </main>
-            <footer className='footer'>
-                <div className='footer__button-wrapper content-wrapper'>
+            <footer className="footer">
+                <div className="footer__button-wrapper content-wrapper">
                     <Button
                         isDefault={false}
-                        text='BACK'
+                        text="BACK"
                         onClick={() => {
-                            navigate('/');
+                            navigate("/");
                             if (taskToEdit) {
                                 setTaskToEdit(null);
                                 setTask(BASE_TASK_INFO);
                             }
                         }}
                     />
-                    <Button isDefault={true} text='ADD' onClick={taskToEdit ? handleEditTask : handleFormSubmit} />
+                    <Button isDefault={true} text="ADD" onClick={taskToEdit ? handleEditTask : handleFormSubmit} />
                 </div>
             </footer>
         </>
