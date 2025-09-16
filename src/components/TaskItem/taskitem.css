@@ -9,6 +9,7 @@
     border: 1px solid rgba(128, 128, 128, 0.2);
     border-right: 2px solid rgba(128, 128, 128, 0.2);
     border-bottom: 2px solid rgba(128, 128, 128, 0.2);
+    user-select: none;
 }
 
 .task__priority-indicator {

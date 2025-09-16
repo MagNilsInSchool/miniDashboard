@@ -10,6 +10,7 @@
     grid-template-columns: 0fr 1fr;
     align-items: center;
     gap: 1em;
+    user-select: none;
 }
 
 .status-folder-title {
@@ -17,5 +18,5 @@
 }
 
 .status-folder-desc {
-    opacity: 0.6; 
+    opacity: 0.6;
 }
