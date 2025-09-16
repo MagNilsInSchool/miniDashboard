@@ -85,3 +85,8 @@
 .task__button--delete {
     background-image: url("../../../public/assets/images/icons/delete.svg");
 }
+
+.task--completed {
+    filter: grayscale(1) brightness(0.7);
+    opacity: 0.7;
+}
