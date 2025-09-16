@@ -1,0 +1,93 @@
+.task {
+    position: relative;
+    box-shadow: var(--shadow);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    border: 1px solid rgba(128, 128, 128, 0.2);
+    border-right: 2px solid rgba(128, 128, 128, 0.2);
+    border-bottom: 2px solid rgba(128, 128, 128, 0.2);
+    user-select: none;
+}
+
+.task__priority-indicator {
+    aspect-ratio: 1;
+    width: 1rem;
+
+    border-radius: 50%;
+    align-self: center;
+}
+
+.task__priority-indicator--red {
+    background-color: red;
+}
+
+.task__priority-indicator--orange {
+    background-color: orange;
+}
+
+.task__priority-indicator--green {
+    background-color: green;
+}
+
+.task__info-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+}
+
+.task__date {
+    color: var(--faded);
+    font-size: var(--small-font);
+}
+
+.task__name {
+    font-size: var(--medium-font);
+    font-weight: 600;
+}
+
+.task__category {
+    color: var(--faded);
+    font-size: var(--small-font);
+}
+
+.task__description {
+    color: var(--faded);
+
+    font-size: var(--small-font);
+}
+
+.task__button-wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: .5rem;
+    position: absolute;
+    top: .5rem;
+    right: .5rem;
+}
+
+.task__button {
+    cursor: pointer;
+    aspect-ratio: 1;
+    width: 1.5rem;
+    border: none;
+    background-color: unset;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+.task__button--edit {
+    background-image: url("../../../public/assets/images/icons/edit.svg");
+}
+
+.task__button--delete {
+    background-image: url("../../../public/assets/images/icons/delete.svg");
+}
+
+.task--completed {
+    filter: grayscale(1) brightness(0.7);
+    opacity: 0.7;
+}

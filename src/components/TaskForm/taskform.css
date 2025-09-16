@@ -1,0 +1,80 @@
+.taskform {
+    display: grid;
+    row-gap: 1rem;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+
+}
+
+.taskform__priority-selection,
+.taskform__description {
+    box-shadow: var(--shadow);
+    background-color: var(--bg);
+    color: var(--black);
+    border-radius: var(--border-radius);
+    padding: 0.75rem 1rem;
+    width: 100%;
+    border: none;
+    font-family: var(--title-font);
+}
+
+.taskform__description {
+    resize: none;
+}
+
+.taskform__priority-selection {
+    color: var(--faded);
+    appearance: base-select;
+    font-size: .9rem;
+}
+
+.taskform__priority-selection:open {
+    border: 1px solid var(--cta);
+    border-bottom: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.taskform__priority-selection::picker(select) {
+    appearance: base-select;
+    background-color: var(--bg);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+}
+
+.taskform__priority-selection::picker-icon {
+    transition: 0.2s rotate ease-in-out;
+}
+
+.taskform__priority-selection:open::picker-icon {
+    rotate: 180deg;
+}
+
+.taskform__priority-selection:open::picker(select) {
+    padding: .5rem;
+    border: 1px solid var(--cta);
+    border-top: 0;
+}
+
+.taskform__priority-option {
+    font-family: var(--title-font);
+    color: var(--faded);
+}
+
+.taskform__priority-option::checkmark {
+    color: green;
+    font-weight: 600;
+}
+
+.taskform__priority-option:checked {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+.taskform__description {
+    height: 10rem;
+}
+
+.taskform__description:focus {
+    outline: 1px solid var(--cta);
+}
