@@ -42,6 +42,31 @@ A simple mobile first React + TypeScript dashboard for managing tasks, viewing w
 
 ---
 
+## 📦 Project Structure
+
+```miniDashboard/
+│
+├── public/
+│   └── assets/
+│       └── images/
+├── src/
+│   ├── api/                # API calls for weather and quotes
+│   ├── components/         # Reusable UI components
+│   ├── hooks/              # Custom React hooks (if any)
+│   ├── interfaces/         # TypeScript interfaces
+│   ├── pages/              # Page components (LandingPage, TaskPage)
+│   ├── routes/             # App routing
+│   ├── stores/             # Zustand state management
+│   ├── utils/              # Utility functions (session storage, etc.)
+│   ├── App.tsx             # Main app component
+│   ├── main.tsx            # Entry point
+│   └── index.css           # Global styles
+├── package.json
+├── tsconfig*.json
+├── vite.config.ts
+└── index.html
+```
+
 ## 🤖 AI Usage
 
 ### Helped:
