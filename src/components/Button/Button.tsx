@@ -1,13 +1,13 @@
-import './button.css';
+import "./button.css";
 
 interface Props {
     onClick?: () => void;
-    isDefault: boolean;
+    isDefault?: boolean;
     text: string;
 }
 
-const Button: React.FC<Props> = ({ onClick, isDefault, text }) => {
-    const actionButton = isDefault ? 'button-default' : 'button-non-default';
+const Button: React.FC<Props> = ({ onClick, isDefault = true, text }) => {
+    const actionButton = isDefault ? "button-default" : "button-non-default";
     return (
         <button className={actionButton} onClick={onClick}>
             {text}

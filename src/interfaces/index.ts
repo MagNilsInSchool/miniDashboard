@@ -1,12 +1,12 @@
 export interface Task extends TaskToSubmit {
     id: number;
     createdAt: Date;
-    status: 'pending' | 'completed';
+    status: "pending" | "completed";
 }
 
 export interface TaskToSubmit {
     name: string;
     category?: string;
     description?: string;
-    priority: 'low' | 'medium' | 'high';
+    priority: "low" | "medium" | "high";
 }

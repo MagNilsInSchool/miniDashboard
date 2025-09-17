@@ -1,69 +1,62 @@
-# React + TypeScript + Vite
+# miniDashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple mobile first React + TypeScript dashboard for managing tasks, viewing weather, and getting motivational quotes.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Setup
 
-## Expanding the ESLint configuration
+1. **Clone the repository:**
+    ```sh
+    git clone https://github.com/Regnhundar/miniDashboard
+    cd miniDashboard
+    ```
+2. **Install dependencies:**
+    ```sh
+    npm install
+    ```
+3. **Run the development server:**
+    ```sh
+    npm run dev
+    ```
+    Open [http://localhost:1337](http://localhost:1337) in your browser to see the dashboard in action.
+    You can also open the project on any device connected to your wifi by using the ip-adress displayed in your terminal.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🛠 Features
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+-   **Task Management:** Add, remove, complete, sort, and edit tasks with ease.
+-   **Weather Forecast:** Get the latest weather updates for Karlstad so you can decide on indoor or outdoor tasks.
+-   **Motivational Quotes:** Receive quotes to keep you inspired when you do your tasks.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 📚 Technologies Used
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+-   **React:** A JavaScript library for building user interfaces.
+-   **Zustand:** A global state-manager.
+-   **TypeScript:** A superset of JavaScript that adds static typing.
+-   **Node.js:** A JavaScript runtime built on Chrome's V8 JavaScript engine.
+-   **Session Storage:** Saves keys in your browser for semi-persistant data.
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
+
+## 🤖 AI Usage
+
+### Helped:
+
+-   Created the logotype "Taskig".
+-   Helped with creating the documentation for the project.
+-   General troubleshooting. Especially useful with typescript errors. An example would be React-specific events.
+
+### Did not help:
+
+-   Node version update. The fixes that AI said would work did not work. In the end human expertise was needed.
+
+---
+
+## 🧹ESLINT
+
+-   Some useEffects had missing dependency in the dependency array. Which triggered warnings.
+-   We had a forgotten file with code that was never implemented. This triggered an error. "Declared but not used".

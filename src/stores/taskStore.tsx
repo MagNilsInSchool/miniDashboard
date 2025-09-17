@@ -1,10 +1,10 @@
-import { create } from 'zustand';
-import type { Task, TaskToSubmit } from '../interfaces';
+import { create } from "zustand";
+import type { Task, TaskToSubmit } from "../interfaces";
 
-export const BASE_TASK_INFO: TaskToSubmit = { name: '', priority: 'medium' };
+export const BASE_TASK_INFO: TaskToSubmit = { name: "", priority: "medium" };
 interface TaskStore {
-    task: TaskToSubmit;
-    setTask: (task: TaskToSubmit | ((prev: TaskToSubmit) => TaskToSubmit)) => void;
+    taskToSubmit: TaskToSubmit;
+    setTaskToSubmit: (task: TaskToSubmit | ((prev: TaskToSubmit) => TaskToSubmit)) => void;
     tasks: Task[];
     setTasks: (tasks: Task[] | ((prev: Task[]) => Task[])) => void;
     taskToEdit: Task | null;
@@ -12,20 +12,20 @@ interface TaskStore {
 }
 
 const useTaskStore = create<TaskStore>((set) => ({
-    task: BASE_TASK_INFO,
-    setTask: (task) =>
+    taskToSubmit: BASE_TASK_INFO,
+    setTaskToSubmit: (task) =>
         set((state) => ({
-            task: typeof task === 'function' ? task(state.task) : task,
+            taskToSubmit: typeof task === "function" ? task(state.taskToSubmit) : task,
         })),
     tasks: [],
     setTasks: (tasks) =>
         set((state) => ({
-            tasks: typeof tasks === 'function' ? tasks(state.tasks) : tasks,
+            tasks: typeof tasks === "function" ? tasks(state.tasks) : tasks,
         })),
     taskToEdit: null,
     setTaskToEdit: (taskToEdit) =>
         set((state) => ({
-            taskToEdit: typeof taskToEdit === 'function' ? taskToEdit(state.taskToEdit) : taskToEdit,
+            taskToEdit: typeof taskToEdit === "function" ? taskToEdit(state.taskToEdit) : taskToEdit,
         })),
 }));
 

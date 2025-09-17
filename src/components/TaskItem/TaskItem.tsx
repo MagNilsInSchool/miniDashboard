@@ -9,13 +9,14 @@ interface Props {
 }
 const TaskItem: React.FC<Props> = ({ task, setTasksToDisplay }) => {
     const navigate = useNavigate();
-    const { setTask, setTaskToEdit, setTasks } = useTaskStore();
+    const { setTaskToSubmit, setTaskToEdit, setTasks } = useTaskStore();
 
     const priorityColor = {
         high: "red",
         medium: "orange",
         low: "green",
     };
+
     const getFormattedDate = () => {
         return task.createdAt.toLocaleDateString();
     };
@@ -54,7 +55,7 @@ const TaskItem: React.FC<Props> = ({ task, setTasksToDisplay }) => {
                     onClick={(e) => {
                         e.stopPropagation();
                         setTaskToEdit(task);
-                        setTask({
+                        setTaskToSubmit({
                             name: task.name,
                             category: task.category,
                             description: task.description,
@@ -68,7 +69,6 @@ const TaskItem: React.FC<Props> = ({ task, setTasksToDisplay }) => {
                         e.stopPropagation();
                         setTasks((prevTasks) => prevTasks.filter((t) => t.id !== task.id));
                         setTasksToDisplay((prevTasks) => prevTasks.filter((t) => t.id !== task.id));
-                        console.log(`Task id ${task.id} is deleted!`);
                     }}></button>
             </div>
         </article>
