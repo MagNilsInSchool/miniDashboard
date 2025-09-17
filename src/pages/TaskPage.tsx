@@ -8,12 +8,12 @@ import { createIdFromTaskArray } from "../utils";
 
 const TaskPage: React.FC = () => {
     const navigate = useNavigate();
-    const { task, setTask, tasks, setTasks, taskToEdit, setTaskToEdit } = useTaskStore();
+    const { taskToSubmit, setTaskToSubmit, tasks, setTasks, taskToEdit, setTaskToEdit } = useTaskStore();
     const [isShowingRequiredError, setIsShowingRequiredError] = useState(false);
     // Should move button inside form when refactoring.
 
     const handleFormSubmit = () => {
-        if (task.name.length <= 1) {
+        if (taskToSubmit.name.length <= 1) {
             setIsShowingRequiredError(true);
             setTimeout(() => {
                 setIsShowingRequiredError(false);
@@ -22,23 +22,23 @@ const TaskPage: React.FC = () => {
         }
         setTasks((prev) => [
             ...prev,
-            { ...task, createdAt: new Date(), status: "pending", id: createIdFromTaskArray(tasks) },
+            { ...taskToSubmit, createdAt: new Date(), status: "pending", id: createIdFromTaskArray(tasks) },
         ]);
-        setTask(BASE_TASK_INFO);
+        setTaskToSubmit(BASE_TASK_INFO);
         navigate("/");
     };
 
     const handleEditTask = () => {
         if (taskToEdit) {
-            if (task.name.length <= 1) {
+            if (taskToSubmit.name.length <= 1) {
                 setIsShowingRequiredError(true);
                 setTimeout(() => {
                     setIsShowingRequiredError(false);
                 }, 2000);
                 return;
             }
-            setTasks((prev) => prev.map((t) => (t.id === taskToEdit.id ? { ...t, ...task } : t)));
-            setTask(BASE_TASK_INFO);
+            setTasks((prev) => prev.map((t) => (t.id === taskToEdit.id ? { ...t, ...taskToSubmit } : t)));
+            setTaskToSubmit(BASE_TASK_INFO);
             setTaskToEdit(null);
             navigate("/");
         }
@@ -59,11 +59,14 @@ const TaskPage: React.FC = () => {
                             navigate("/");
                             if (taskToEdit) {
                                 setTaskToEdit(null);
-                                setTask(BASE_TASK_INFO);
+                                setTaskToSubmit(BASE_TASK_INFO);
                             }
                         }}
                     />
-                    <Button isDefault={true} text="ADD" onClick={taskToEdit ? handleEditTask : handleFormSubmit} />
+                    <Button
+                        text={taskToEdit ? "SAVE" : "ADD"}
+                        onClick={taskToEdit ? handleEditTask : handleFormSubmit}
+                    />
                 </div>
             </footer>
         </>

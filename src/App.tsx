@@ -19,7 +19,7 @@ function App() {
             setTasks(storedTasks);
         }
         hasLoaded.current = true;
-    }, []);
+    }, [setTasks]);
 
     return (
         <>

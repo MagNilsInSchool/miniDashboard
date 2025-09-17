@@ -2,32 +2,32 @@
     background-color: var(--cta);
     border-radius: var(--border-radius);
     box-shadow: var(--shadow);
-    border: 4px solid var(--cta);
+    border: 3px solid var(--cta);
     cursor: pointer;
-    padding: .8rem 2rem;
+    padding: .6rem 1.8rem;
     color: var(--bg);
     margin-bottom: 1rem;
     display: grid;
     align-items: center;
     margin-left: auto;
     font-weight: 600;
-    font-size: 22px;
+    font-size: 18px;
 }
 
 .button-non-default {
     background-color: var(--bg);
     border-radius: var(--border-radius);
     box-shadow: var(--shadow);
-    border: 4px solid var(--cta);
+    border: 3px solid var(--cta);
     cursor: pointer;
-    padding: .8rem 2rem;
+    padding: .6rem 1.8rem;
     color: var(--cta);
     margin-bottom: 1rem;
     display: grid;
     align-items: center;
     margin-right: auto;
     font-weight: 600;
-    font-size: 22px;
+    font-size: 18px;
 }
 
 .button-default:active,
