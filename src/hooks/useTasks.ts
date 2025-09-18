@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import useTaskStore, { BASE_TASK_INFO } from "../stores/taskStore";
 import { useNavigate } from "react-router-dom";
 import { createIdFromTaskArray } from "../utils";
@@ -17,18 +17,16 @@ const useTasks = () => {
         setTasksToDisplay,
     } = useTaskStore();
 
-    const [isTasknameTooShort, setIsTasknameTooShort] = useState(false);
-
     const taskSearchInputRef = useRef("");
 
     const numberOfPendingTasks = tasks.filter((task) => task.status === "pending").length;
     const numberOfCompletedTasks = tasks.filter((task) => task.status === "completed").length;
 
-    const handleAddTask = () => {
+    const handleAddTask = (setIsTaskNameTooShort: React.Dispatch<React.SetStateAction<boolean>>) => {
         if (taskToSubmit.name.length <= 1) {
-            setIsTasknameTooShort(true);
+            setIsTaskNameTooShort(true);
             setTimeout(() => {
-                setIsTasknameTooShort(false);
+                setIsTaskNameTooShort(false);
             }, 2000);
             return;
         }
@@ -47,17 +45,28 @@ const useTasks = () => {
             setTaskToSubmit(BASE_TASK_INFO);
         }
     };
-
-    const handleAddEditedTask = () => {
+    const handleTaskToEdit = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>, task: Task) => {
+        e.stopPropagation();
+        setTaskToEdit(task);
+        setTaskToSubmit({
+            name: task.name,
+            category: task.category,
+            description: task.description,
+            priority: task.priority,
+        });
+        navigate("/addtask");
+    };
+    const handleAddEditedTask = (setIsTaskNameTooShort: React.Dispatch<React.SetStateAction<boolean>>) => {
         if (taskToEdit) {
             if (taskToSubmit.name.length <= 1) {
-                setIsTasknameTooShort(true);
+                setIsTaskNameTooShort(true);
                 setTimeout(() => {
-                    setIsTasknameTooShort(false);
+                    setIsTaskNameTooShort(false);
                 }, 2000);
                 return;
             }
             setTasks((prev) => prev.map((t) => (t.id === taskToEdit.id ? { ...t, ...taskToSubmit } : t)));
+            setTasksToDisplay([]);
             setTaskToSubmit(BASE_TASK_INFO);
             setTaskToEdit(null);
             navigate("/");
@@ -127,17 +136,6 @@ const useTasks = () => {
         setTasks((prevTasks) => prevTasks.filter((t) => t.id !== task.id));
         setTasksToDisplay((prevTasks) => prevTasks.filter((t) => t.id !== task.id));
     };
-    const handleTaskToEdit = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>, task: Task) => {
-        e.stopPropagation();
-        setTaskToEdit(task);
-        setTaskToSubmit({
-            name: task.name,
-            category: task.category,
-            description: task.description,
-            priority: task.priority,
-        });
-        navigate("/addtask");
-    };
 
     return {
         numberOfPendingTasks,
@@ -151,7 +149,6 @@ const useTasks = () => {
         setTaskToEdit,
         tasksToDisplay,
         setTasksToDisplay,
-        isTasknameTooShort,
         handleAddTask,
         handleCancelAddTask,
         handleTaskToEdit,

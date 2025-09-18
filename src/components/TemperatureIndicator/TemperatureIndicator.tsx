@@ -1,12 +1,11 @@
-import './temperatureIndicator.css';
+import "./temperatureIndicator.css";
 
 interface Props {
-    src: string,
+    src: string;
     alt: string;
 }
 
 const TemperatureIndicator: React.FC<Props> = ({ src, alt }) => {
-    
     return <img src={src} alt={alt} />;
 };
 
