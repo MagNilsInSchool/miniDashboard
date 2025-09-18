@@ -1,5 +1,5 @@
 .textInput {
-    box-shadow: var(--shadow);
+    outline: 1px solid rgba(0, 0, 0, 0.2);
     background-color: var(--bg);
     color: var(--black);
     border-radius: var(--border-radius);

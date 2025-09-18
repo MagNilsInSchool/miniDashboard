@@ -1,4 +1,5 @@
 import Button from "../Button/Button";
+import "./footer.css";
 
 interface Props {
     buttonOneText: string;

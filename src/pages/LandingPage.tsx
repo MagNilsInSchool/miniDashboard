@@ -19,18 +19,18 @@ const LandingPage: React.FC = () => {
                 ) : (
                     <div>
                         <StatusFilterFolder
-                            img="/assets/images/poop.svg"
+                            img="/assets/images/pending.svg"
                             title="Pending"
                             description={`${numberOfPendingTasks} tasks to complete`}
                             status="pending"
                         />
                         <StatusFilterFolder
-                            img="/assets/images/poop.svg"
+                            img="/assets/images/all.svg"
                             title="All"
                             description={`${tasks.length} tasks total`}
                         />
                         <StatusFilterFolder
-                            img="/assets/images/poop.svg"
+                            img="/assets/images/completed.svg"
                             title="Completed"
                             description={`${numberOfCompletedTasks} tasks completed`}
                             status="completed"

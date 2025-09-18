@@ -64,24 +64,5 @@ h5 {
 .landing-page {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-}
-
-.footer {
-  padding: 1rem;
-  padding-top: 5rem;
-}
-
-.footer__button-wrapper {
-  display: grid;
-  grid-template-rows: auto;
-  grid-template-columns: repeat(2, 1fr);
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-}
-
-.footer__button-wrapper .button-default {
-  grid-column: 2/3;
+  gap: 1rem;
 }
