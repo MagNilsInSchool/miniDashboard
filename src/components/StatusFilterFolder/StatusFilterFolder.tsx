@@ -1,34 +1,22 @@
-import type { Task } from '../../interfaces';
-import useTaskStore from '../../stores/taskStore';
-import './statusFilterFolder.css';
+import useTasks from "../../hooks/useTasks";
+import "./statusFilterFolder.css";
 
 interface Props {
     img: string;
     title: string;
     description: string;
-    status?: string;
-    setTasksToDisplay: (tasks: Task[] | ((prev: Task[]) => Task[])) => void;
+    status?: "all" | "pending" | "completed";
 }
 
-const StatusFilterFolder: React.FC<Props> = ({ img, title, description, status = 'all', setTasksToDisplay }) => {
-    const { tasks } = useTaskStore();
-    const handleFilterByKeyword = () => {
-        if (status === 'all') {
-            setTasksToDisplay(tasks);
-            return;
-        }
-        setTasksToDisplay(
-            tasks.filter((task) => {
-                return task.status === status;
-            })
-        );
-    };
+const StatusFilterFolder: React.FC<Props> = ({ img, title, description, status = "all" }) => {
+    const { handleFilterByKeyword } = useTasks();
+
     return (
-        <article className='status-folder' onClick={handleFilterByKeyword}>
-            <img src={img} alt='poop' />
+        <article className="status-folder" onClick={() => handleFilterByKeyword(status)}>
+            <img src={img} alt="poop" />
             <div>
-                <h2 className='status-folder-title'>{title}</h2>
-                <p className='status-folder-desc'>{description}</p>
+                <h2 className="status-folder-title">{title}</h2>
+                <p className="status-folder-desc">{description}</p>
             </div>
         </article>
     );

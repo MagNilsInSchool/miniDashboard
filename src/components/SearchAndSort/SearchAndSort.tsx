@@ -1,46 +1,26 @@
 import { useState } from "react";
 import TextInput from "../TextInput/TextInput";
 import "./searchAndSort.css";
-import type { Task } from "../../interfaces";
+import useTasks from "../../hooks/useTasks";
+import useTaskStore from "../../stores/taskStore";
 interface Props {
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
     value: string;
-    tasksToDisplay: Task[];
-    setTasksToDisplay: (tasks: Task[] | ((prev: Task[]) => Task[])) => void;
 }
-const SearchAndSort: React.FC<Props> = ({ onChange, value, tasksToDisplay, setTasksToDisplay }) => {
+const SearchAndSort: React.FC<Props> = ({ onChange, value }) => {
     const [isDateClicked, setDateClicked] = useState(false);
     const [isPriorityClicked, setPriorityClicked] = useState(false);
-
-    const handleDateButtonsClick = () => {
-        setDateClicked((prev) => !prev);
-        setTasksToDisplay((prev) => {
-            const direction = isDateClicked ? 1 : -1;
-            return [...prev].sort(
-                (a, b) => direction * (new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime())
-            );
-        });
-    };
-
-    const handlePriorityButtonsClick = () => {
-        const priorityOrder = {
-            high: 3,
-            medium: 2,
-            low: 1,
-        };
-        setPriorityClicked((prev) => !prev);
-        setTasksToDisplay((prev) => {
-            const direction = isPriorityClicked ? 1 : -1;
-            return [...prev].sort((a, b) => direction * (priorityOrder[a.priority] - priorityOrder[b.priority]));
-        });
-    };
+    const { tasksToDisplay } = useTaskStore();
+    const { handleSortTasksByDate, handleSortTasksByPriority } = useTasks();
 
     return (
         <div>
             <TextInput name="search" description="SEARCH KEYWORD" onChange={onChange} value={value} />
             {tasksToDisplay.length > 0 && (
                 <div className="sort-container">
-                    <button className="button-date" onClick={handleDateButtonsClick}>
+                    <button
+                        className="button-date"
+                        onClick={() => handleSortTasksByDate(isDateClicked, setDateClicked)}>
                         DATE
                         <img
                             className={isDateClicked ? "image-rotated" : "image"}
@@ -48,7 +28,9 @@ const SearchAndSort: React.FC<Props> = ({ onChange, value, tasksToDisplay, setTa
                             alt="arrow up"
                         />
                     </button>
-                    <button className="button-priority" onClick={handlePriorityButtonsClick}>
+                    <button
+                        className="button-priority"
+                        onClick={() => handleSortTasksByPriority(isPriorityClicked, setPriorityClicked)}>
                         PRIORITY
                         <img
                             className={isPriorityClicked ? "image-rotated" : "image"}

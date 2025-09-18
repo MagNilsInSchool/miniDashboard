@@ -2,11 +2,9 @@ import type { TaskToSubmit } from "../../interfaces";
 import useTaskStore from "../../stores/taskStore";
 import TextInput from "../TextInput/TextInput";
 import "./taskform.css";
-interface Props {
-    isShowingRequiredError: boolean;
-}
-const TaskForm: React.FC<Props> = ({ isShowingRequiredError }) => {
-    const { setTaskToSubmit, taskToSubmit, taskToEdit } = useTaskStore();
+
+const TaskForm: React.FC = () => {
+    const { setTaskToSubmit, taskToSubmit, taskToEdit, isTaskNameTooShort } = useTaskStore();
 
     // AI helped with typing the react events for the inputfields.
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
@@ -22,7 +20,7 @@ const TaskForm: React.FC<Props> = ({ isShowingRequiredError }) => {
                 name={"name"}
                 description={taskToEdit ? taskToSubmit.name : "NAME*"}
                 onChange={handleChange}
-                isShowingRequiredError={isShowingRequiredError}
+                isShowingRequiredError={isTaskNameTooShort}
                 value={taskToSubmit.name}
             />
             <TextInput
