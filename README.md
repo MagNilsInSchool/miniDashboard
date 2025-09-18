@@ -54,7 +54,7 @@ A simple mobile first React + TypeScript dashboard for managing tasks, viewing w
 ├── src/
 │   ├── api/                # API calls for weather and quotes
 │   ├── components/         # Reusable UI components
-│   ├── hooks/              # Custom React hooks (if any)
+│   ├── hooks/              # Custom react hooks and logic for task functions.
 │   ├── interfaces/         # TypeScript interfaces
 │   ├── pages/              # Page components (LandingPage, TaskPage)
 │   ├── routes/             # App routing
