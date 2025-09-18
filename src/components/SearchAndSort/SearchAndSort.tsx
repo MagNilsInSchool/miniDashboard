@@ -2,6 +2,7 @@ import { useState } from "react";
 import TextInput from "../TextInput/TextInput";
 import "./searchAndSort.css";
 import useTasks from "../../hooks/useTasks";
+import useTaskStore from "../../stores/taskStore";
 interface Props {
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
     value: string;
@@ -9,7 +10,8 @@ interface Props {
 const SearchAndSort: React.FC<Props> = ({ onChange, value }) => {
     const [isDateClicked, setDateClicked] = useState(false);
     const [isPriorityClicked, setPriorityClicked] = useState(false);
-    const { handleSortTasksByDate, handleSortTasksByPriority, tasksToDisplay } = useTasks();
+    const { tasksToDisplay } = useTaskStore();
+    const { handleSortTasksByDate, handleSortTasksByPriority } = useTasks();
 
     return (
         <div>

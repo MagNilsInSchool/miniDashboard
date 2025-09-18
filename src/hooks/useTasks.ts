@@ -13,8 +13,8 @@ const useTasks = () => {
         setTaskToSubmit,
         taskToEdit,
         setTaskToEdit,
-        tasksToDisplay,
         setTasksToDisplay,
+        setIsTaskNameTooShort,
     } = useTaskStore();
 
     const taskSearchInputRef = useRef("");
@@ -22,7 +22,7 @@ const useTasks = () => {
     const numberOfPendingTasks = tasks.filter((task) => task.status === "pending").length;
     const numberOfCompletedTasks = tasks.filter((task) => task.status === "completed").length;
 
-    const handleAddTask = (setIsTaskNameTooShort: React.Dispatch<React.SetStateAction<boolean>>) => {
+    const handleAddTask = () => {
         if (taskToSubmit.name.length <= 1) {
             setIsTaskNameTooShort(true);
             setTimeout(() => {
@@ -56,7 +56,7 @@ const useTasks = () => {
         });
         navigate("/addtask");
     };
-    const handleAddEditedTask = (setIsTaskNameTooShort: React.Dispatch<React.SetStateAction<boolean>>) => {
+    const handleAddEditedTask = () => {
         if (taskToEdit) {
             if (taskToSubmit.name.length <= 1) {
                 setIsTaskNameTooShort(true);
@@ -81,6 +81,11 @@ const useTasks = () => {
             setTasksToDisplay([]);
             taskSearchInputRef.current = "";
         }
+    };
+
+    const handleClearSearchAndFilterHits = () => {
+        taskSearchInputRef.current = "";
+        setTasksToDisplay([]);
     };
 
     const handleSortTasksByDate = (
@@ -141,19 +146,12 @@ const useTasks = () => {
         numberOfPendingTasks,
         numberOfCompletedTasks,
         taskSearchInputRef,
-        tasks,
-        setTasks,
-        taskToSubmit,
-        setTaskToSubmit,
-        taskToEdit,
-        setTaskToEdit,
-        tasksToDisplay,
-        setTasksToDisplay,
         handleAddTask,
         handleCancelAddTask,
         handleTaskToEdit,
         handleAddEditedTask,
         handleSearchTasks,
+        handleClearSearchAndFilterHits,
         handleFilterByKeyword,
         handleSortTasksByDate,
         handleSortTasksByPriority,

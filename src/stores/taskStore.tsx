@@ -5,6 +5,8 @@ export const BASE_TASK_INFO: TaskToSubmit = { name: "", priority: "medium" };
 interface TaskStore {
     taskToSubmit: TaskToSubmit;
     setTaskToSubmit: (task: TaskToSubmit | ((prev: TaskToSubmit) => TaskToSubmit)) => void;
+    isTaskNameTooShort: boolean;
+    setIsTaskNameTooShort: (value: boolean | ((prev: boolean) => boolean)) => void;
     tasks: Task[];
     setTasks: (tasks: Task[] | ((prev: Task[]) => Task[])) => void;
     tasksToDisplay: Task[];
@@ -18,6 +20,11 @@ const useTaskStore = create<TaskStore>((set) => ({
     setTaskToSubmit: (task) =>
         set((state) => ({
             taskToSubmit: typeof task === "function" ? task(state.taskToSubmit) : task,
+        })),
+    isTaskNameTooShort: false,
+    setIsTaskNameTooShort: (value) =>
+        set((state) => ({
+            isTaskNameTooShort: typeof value === "function" ? value(state.isTaskNameTooShort) : value,
         })),
     tasks: [],
     setTasks: (tasks) =>
