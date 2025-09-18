@@ -7,6 +7,8 @@ interface TaskStore {
     setTaskToSubmit: (task: TaskToSubmit | ((prev: TaskToSubmit) => TaskToSubmit)) => void;
     tasks: Task[];
     setTasks: (tasks: Task[] | ((prev: Task[]) => Task[])) => void;
+    tasksToDisplay: Task[];
+    setTasksToDisplay: (tasks: Task[] | ((prev: Task[]) => Task[])) => void;
     taskToEdit: Task | null;
     setTaskToEdit: (task: Task | null | ((prev: Task | null) => Task | null)) => void;
 }
@@ -21,6 +23,11 @@ const useTaskStore = create<TaskStore>((set) => ({
     setTasks: (tasks) =>
         set((state) => ({
             tasks: typeof tasks === "function" ? tasks(state.tasks) : tasks,
+        })),
+    tasksToDisplay: [],
+    setTasksToDisplay: (tasks) =>
+        set((state) => ({
+            tasksToDisplay: typeof tasks === "function" ? tasks(state.tasksToDisplay) : tasks,
         })),
     taskToEdit: null,
     setTaskToEdit: (taskToEdit) =>

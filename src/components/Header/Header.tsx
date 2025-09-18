@@ -2,42 +2,25 @@ import { useLocation, useNavigate } from "react-router-dom";
 import TemperatureIndicator from "../TemperatureIndicator/TemperatureIndicator";
 import TitleSplash from "../TitleSplash/TitleSplash";
 import "./header.css";
-import { useEffect, useState } from "react";
-import { fetchWeatherInKarlstad } from "../../api/weatherApi";
-import { fetchRandomQuote } from "../../api/quoteApi";
+import useWeather from "../../hooks/useWeather";
+import useQuote from "../../hooks/useQuote";
 
 interface Props {
     title: string;
     subtitle: string;
-    quote?: string;
 }
 
-const Header: React.FC<Props> = ({ title, subtitle, quote }) => {
+const Header: React.FC<Props> = ({ title, subtitle }) => {
     const location = useLocation();
     const navigate = useNavigate();
-    const [weather, setWeather] = useState<number>(0);
-    const [randomQuote, setRandomQuote] = useState<string>("");
+    const { weather } = useWeather();
+    const { randomQuote } = useQuote();
 
     interface ImageProps {
         src: string;
         alt: string;
         msg: string;
     }
-    useEffect(() => {
-        if (location.pathname === "/") {
-            const getWeather = async () => {
-                const temp = await fetchWeatherInKarlstad();
-                setWeather(temp);
-            };
-            getWeather();
-
-            if (randomQuote === "") {
-                fetchRandomQuote().then((quote: string) => {
-                    setRandomQuote(quote);
-                });
-            }
-        }
-    }, [randomQuote]);
 
     const handleTemperatureDisplay = (): ImageProps => {
         if (weather > 25) {
@@ -80,11 +63,11 @@ const Header: React.FC<Props> = ({ title, subtitle, quote }) => {
                 <TitleSplash
                     title={title}
                     subtitle={
-                        weather
+                        location.pathname === "/"
                             ? `Today is ${weather.toString()}°C in Karlstad, thats ${handleTemperatureDisplay().msg}!`
                             : subtitle
                     }
-                    quote={randomQuote ? randomQuote : quote}
+                    quote={location.pathname === "/" ? randomQuote : ""}
                 />
 
                 {location.pathname !== "/addtask" && (

@@ -1,15 +1,12 @@
 import "./taskitem.css";
 import type { Task } from "../../interfaces";
-import useTaskStore from "../../stores/taskStore";
-import { useNavigate } from "react-router-dom";
+import useTasks from "../../hooks/useTasks";
 
 interface Props {
     task: Task;
-    setTasksToDisplay: (tasks: Task[] | ((prev: Task[]) => Task[])) => void;
 }
-const TaskItem: React.FC<Props> = ({ task, setTasksToDisplay }) => {
-    const navigate = useNavigate();
-    const { setTaskToSubmit, setTaskToEdit, setTasks } = useTaskStore();
+const TaskItem: React.FC<Props> = ({ task }) => {
+    const { toggleTaskStatus, handleDeleteTask, handleTaskToEdit } = useTasks();
 
     const priorityColor = {
         high: "red",
@@ -20,25 +17,10 @@ const TaskItem: React.FC<Props> = ({ task, setTasksToDisplay }) => {
     const getFormattedDate = () => {
         return task.createdAt.toLocaleDateString();
     };
-
-    const toggleTaskStatus = (tasks: Task[]) => {
-        const newStatus: "pending" | "completed" = task.status === "pending" ? "completed" : "pending";
-        const updatedArrayWithNewStatus = tasks.map((t) => {
-            if (t.id !== task.id) return t;
-            return { ...t, status: newStatus };
-        });
-        return updatedArrayWithNewStatus;
-    };
-
-    const toggleStatus = (callback: (tasks: Task[]) => Task[]) => {
-        setTasks(callback);
-        setTasksToDisplay(callback);
-    };
-
     return (
         <article
             className={`task${task.status === "completed" ? " task--completed" : ""}`}
-            onClick={() => toggleStatus(toggleTaskStatus)}>
+            onClick={() => toggleTaskStatus(task)}>
             <figure
                 className={`task__priority-indicator task__priority-indicator--${
                     priorityColor[task.priority]
@@ -50,26 +32,10 @@ const TaskItem: React.FC<Props> = ({ task, setTasksToDisplay }) => {
                 {task.description && <p className="task__description">{task.description}</p>}
             </div>
             <div className="task__button-wrapper">
-                <button
-                    className="task__button task__button--edit"
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        setTaskToEdit(task);
-                        setTaskToSubmit({
-                            name: task.name,
-                            category: task.category,
-                            description: task.description,
-                            priority: task.priority,
-                        });
-                        navigate("/addtask");
-                    }}></button>
+                <button className="task__button task__button--edit" onClick={(e) => handleTaskToEdit(e, task)}></button>
                 <button
                     className="task__button task__button--delete"
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        setTasks((prevTasks) => prevTasks.filter((t) => t.id !== task.id));
-                        setTasksToDisplay((prevTasks) => prevTasks.filter((t) => t.id !== task.id));
-                    }}></button>
+                    onClick={(e) => handleDeleteTask(e, task)}></button>
             </div>
         </article>
     );
