@@ -17,6 +17,8 @@ function App() {
     const hasLoaded = useRef(false);
 
     const isOnLandingPage = location.pathname === "/";
+    const addTaskTitle = taskToEdit ? "Edit task" : "Add task";
+    const addTaskSubtitle = taskToEdit ? "Change your task information." : "Add information about your task.";
 
     useEffect(() => {
         if (hasLoaded.current) {
@@ -35,14 +37,8 @@ function App() {
     return (
         <>
             <Header
-                title={!isOnLandingPage ? (taskToEdit ? "Edit task" : "Add task") : "Hello buddy!"}
-                subtitle={
-                    !isOnLandingPage
-                        ? taskToEdit
-                            ? "Change your task information."
-                            : "Add information about your task."
-                        : ""
-                }
+                title={!isOnLandingPage ? addTaskTitle : "Hello buddy!"}
+                subtitle={!isOnLandingPage ? addTaskSubtitle : ""}
             />
             <main className="main">
                 <RoutesComponent />
