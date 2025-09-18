@@ -1,5 +1,7 @@
 # miniDashboard
 
+_Group members: Diliara & Magnus_
+
 A simple mobile first React + TypeScript dashboard for managing tasks, viewing weather, and getting motivational quotes.
 
 ---

@@ -2,16 +2,14 @@ import { useNavigate } from "react-router-dom";
 import Button from "../components/Button/Button";
 import Header from "../components/Header/Header";
 import StatusFilterFolder from "../components/StatusFilterFolder/StatusFilterFolder";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import useTaskStore from "../stores/taskStore";
 import TaskItem from "../components/TaskItem/TaskItem";
-import type { Task } from "../interfaces";
 import SearchAndSort from "../components/SearchAndSort/SearchAndSort";
 
 const LandingPage: React.FC = () => {
     const navigate = useNavigate();
-    const [tasksToDisplay, setTasksToDisplay] = useState<Task[]>([]);
-    const { tasks } = useTaskStore();
+    const { tasks, tasksToDisplay, setTasksToDisplay } = useTaskStore();
     const searchInputRef = useRef("");
 
     const numberOfPendingTasks = tasks.filter((task) => task.status === "pending").length;
@@ -29,7 +27,7 @@ const LandingPage: React.FC = () => {
 
     return (
         <>
-            <Header title="Hello buddy!" subtitle="Loading..." quote="Loading..." />
+            <Header title="Hello buddy!" subtitle="Loading..." />
             <main className="main">
                 <div className="content-wrapper landing-page">
                     <SearchAndSort
